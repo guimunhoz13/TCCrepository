@@ -1,0 +1,206 @@
+apiVersion: 1
+groups:
+- orgId: 1
+  name: lexnexo-operacao
+  folder: LexNexo
+  interval: 15s
+  rules:
+  - uid: lexnexo-api-down
+    title: API indisponível
+    condition: C
+    for: 1m
+    noDataState: NoData
+    execErrState: Error
+    annotations:
+      summary: API sem scrape há pelo menos um minuto.
+      __dashboardUid__: lexnexo-b2
+      __panelId__: '1'
+    labels:
+      severity: warning
+      project: lexnexo
+    data:
+    - refId: A
+      datasourceUid: prometheus
+      relativeTimeRange:
+        from: 300
+        to: 0
+      model:
+        refId: A
+        expr: 1 - (min(up{job="backend"}) or vector(0))
+        instant: true
+        range: false
+        intervalMs: 15000
+        maxDataPoints: 43200
+    - refId: C
+      datasourceUid: __expr__
+      relativeTimeRange:
+        from: 0
+        to: 0
+      model:
+        refId: C
+        type: threshold
+        expression: A
+        conditions:
+        - type: query
+          evaluator:
+            type: gt
+            params:
+            - 0
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+  - uid: lexnexo-http-errors
+    title: Erros HTTP acima de 5%
+    condition: C
+    for: 2m
+    noDataState: NoData
+    execErrState: Error
+    annotations:
+      summary: Mais de 5% das respostas HTTP são 5xx.
+      __dashboardUid__: lexnexo-b2
+      __panelId__: '4'
+    labels:
+      severity: warning
+      project: lexnexo
+    data:
+    - refId: A
+      datasourceUid: prometheus
+      relativeTimeRange:
+        from: 300
+        to: 0
+      model:
+        refId: A
+        expr: (sum(rate(lexnexo_http_requests_total{status=~"5.."}[5m])) or vector(0))
+          / clamp_min(sum(rate(lexnexo_http_requests_total[5m])), 0.001)
+        instant: true
+        range: false
+        intervalMs: 15000
+        maxDataPoints: 43200
+    - refId: C
+      datasourceUid: __expr__
+      relativeTimeRange:
+        from: 0
+        to: 0
+      model:
+        refId: C
+        type: threshold
+        expression: A
+        conditions:
+        - type: query
+          evaluator:
+            type: gt
+            params:
+            - 0.05
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+  - uid: lexnexo-latency
+    title: Latência p95 acima de 1 segundo
+    condition: C
+    for: 2m
+    noDataState: NoData
+    execErrState: Error
+    annotations:
+      summary: 95% das requisições devem terminar em até um segundo.
+      __dashboardUid__: lexnexo-b2
+      __panelId__: '3'
+    labels:
+      severity: warning
+      project: lexnexo
+    data:
+    - refId: A
+      datasourceUid: prometheus
+      relativeTimeRange:
+        from: 300
+        to: 0
+      model:
+        refId: A
+        expr: histogram_quantile(0.95, sum by (le) (rate(lexnexo_http_request_duration_seconds_bucket[5m])))
+          or vector(0)
+        instant: true
+        range: false
+        intervalMs: 15000
+        maxDataPoints: 43200
+    - refId: C
+      datasourceUid: __expr__
+      relativeTimeRange:
+        from: 0
+        to: 0
+      model:
+        refId: C
+        type: threshold
+        expression: A
+        conditions:
+        - type: query
+          evaluator:
+            type: gt
+            params:
+            - 1
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+  - uid: lexnexo-memory
+    title: Container acima de 512 MiB
+    condition: C
+    for: 2m
+    noDataState: NoData
+    execErrState: Error
+    annotations:
+      summary: Verifique o uso de memória do container.
+      __dashboardUid__: lexnexo-b2
+      __panelId__: '8'
+    labels:
+      severity: warning
+      project: lexnexo
+    data:
+    - refId: A
+      datasourceUid: prometheus
+      relativeTimeRange:
+        from: 300
+        to: 0
+      model:
+        refId: A
+        expr: sum by (container_label_com_docker_compose_service, pod, container)
+          (container_memory_working_set_bytes{job="cadvisor",image!="",container!="POD"})
+        instant: true
+        range: false
+        intervalMs: 15000
+        maxDataPoints: 43200
+    - refId: C
+      datasourceUid: __expr__
+      relativeTimeRange:
+        from: 0
+        to: 0
+      model:
+        refId: C
+        type: threshold
+        expression: A
+        conditions:
+        - type: query
+          evaluator:
+            type: gt
+            params:
+            - 536870912
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []

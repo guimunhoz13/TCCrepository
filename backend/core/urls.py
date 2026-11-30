@@ -8,6 +8,7 @@ from rest_framework.permissions import AllowAny
 
 from advocacia.views import LoginSegundoFatorView, LoginView, LogoutView, RenovarTokenView
 from advocacia.views.fotos import FotoProtegidaView
+from core.observability import live, ready, metrics
 
 
 def health(request):
@@ -22,6 +23,10 @@ def health(request):
 
 
 urlpatterns = [
+
+    path('metrics/', metrics, name='metrics'),
+    path('api/live/', live, name='live'),
+    path('api/ready/', ready, name='ready'),
 
     path('api/health/', health, name='health'),
 

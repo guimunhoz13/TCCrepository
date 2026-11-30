@@ -1,0 +1,92 @@
+name: B2 - Containers, Kubernetes e observabilidade
+on:
+  push:
+    branches: [main, feat/b2-docker-kubernetes-observability]
+    paths:
+      - 'backend/**'
+      - 'frontend/**'
+      - 'monitoring/**'
+      - 'deploy/**'
+      - 'scripts/*observabilidade*'
+      - 'scripts/evidencias-b2.mjs'
+      - 'scripts/subir-kind.sh'
+      - 'compose.observability.yaml'
+      - 'kustomization.yaml'
+      - '.github/workflows/observability.yml'
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stack:
+    name: Stack real e prints (${{ matrix.mode }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        mode: [compose, k8s]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Preparar segredos e navegador
+        run: |
+          node scripts/preparar-observabilidade.mjs
+          npm ci --prefix frontend --no-audit --no-fund
+          cd frontend
+          npx playwright install --with-deps chromium
+      - name: Instalar kind
+        if: matrix.mode == 'k8s'
+        run: |
+          curl -fsSL https://kind.sigs.k8s.io/dl/v0.27.0/kind-linux-amd64 -o /tmp/kind
+          sudo install -m 0755 /tmp/kind /usr/local/bin/kind
+      - name: Validar configuração Compose e Prometheus
+        run: |
+          docker compose --env-file .env.observability -f compose.observability.yaml config --quiet
+          docker run --rm --entrypoint promtool -v "$PWD/monitoring/prometheus:/config:ro" prom/prometheus:v3.2.1 check config /config/compose.yml
+          kubectl kustomize . > /tmp/lexnexo-rendered.yaml
+      - name: Subir Compose
+        if: matrix.mode == 'compose'
+        run: docker compose --env-file .env.observability -f compose.observability.yaml up --build -d --wait --wait-timeout 240
+      - name: Subir Kubernetes e abrir serviços
+        if: matrix.mode == 'k8s'
+        run: |
+          bash scripts/subir-kind.sh
+          kubectl --context kind-lexnexo-b2 -n lexnexo port-forward service/frontend 3000:3000 > /tmp/forward-frontend.log 2>&1 &
+          kubectl --context kind-lexnexo-b2 -n lexnexo port-forward service/grafana 3001:3000 > /tmp/forward-grafana.log 2>&1 &
+          kubectl --context kind-lexnexo-b2 -n lexnexo port-forward service/prometheus 9090:9090 > /tmp/forward-prometheus.log 2>&1 &
+          kubectl --context kind-lexnexo-b2 -n lexnexo port-forward service/mailpit 8025:8025 > /tmp/forward-mailpit.log 2>&1 &
+      - name: Validar métricas, disparar alerta e capturar prints
+        run: node scripts/evidencias-b2.mjs ${{ matrix.mode }} --testar-alerta
+      - name: Coletar diagnóstico
+        if: always()
+        run: |
+          mkdir -p docs/evidencias/b2/geradas/${{ matrix.mode }}
+          if [ '${{ matrix.mode }}' = compose ]; then
+            docker compose --env-file .env.observability -f compose.observability.yaml ps -a > docs/evidencias/b2/geradas/compose/containers.txt
+            docker compose --env-file .env.observability -f compose.observability.yaml logs --no-color > docs/evidencias/b2/geradas/compose/stack.log
+          else
+            kubectl --context kind-lexnexo-b2 -n lexnexo get events --sort-by=.lastTimestamp > docs/evidencias/b2/geradas/k8s/events.txt || true
+            kubectl --context kind-lexnexo-b2 -n lexnexo logs deployment/backend --all-containers=true > docs/evidencias/b2/geradas/k8s/backend.log || true
+            kubectl --context kind-lexnexo-b2 -n lexnexo logs deployment/grafana > docs/evidencias/b2/geradas/k8s/grafana.log || true
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidencias-b2-${{ matrix.mode }}
+          path: docs/evidencias/b2/geradas/
+          retention-days: 14
+      - name: Encerrar ambiente efêmero
+        if: always()
+        run: |
+          if [ '${{ matrix.mode }}' = compose ]; then
+            docker compose --env-file .env.observability -f compose.observability.yaml down --remove-orphans
+          else
+            kind delete cluster --name lexnexo-b2
+          fi

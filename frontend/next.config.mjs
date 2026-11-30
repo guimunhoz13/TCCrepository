@@ -1,8 +1,9 @@
 const isDev = process.env.NODE_ENV === "development";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api";
-const API_ORIGIN = new URL(API_URL).origin;
-const API_DESTINO = API_URL.replace(/\/$/, "");
+const API_ORIGIN = new URL(API_URL, "http://localhost:3000").origin;
+// O navegador usa /api; o servidor Next encaminha à API na rede interna.
+const API_DESTINO = (process.env.API_INTERNAL_URL || API_URL).replace(/\/$/, "");
 
 // O access token fica no localStorage, então um XSS conseguiria lê-lo. A CSP
 // não impede o script de rodar (o Next injeta scripts inline sem nonce), mas

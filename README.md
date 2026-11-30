@@ -83,7 +83,29 @@ Tecnologia em Desenvolvimento de Sistemas.
 Os arquivos oficiais da marca e as regras de aplicação ficam em
 [`assets/branding`](assets/branding/README.md).
 
-## Stack
+## Atividade B2 — Docker, Kubernetes, Prometheus e Grafana
+
+A stack completa fica em [`compose.observability.yaml`](compose.observability.yaml),
+com imagens do frontend e da API, PostgreSQL, Redis, Prometheus, cAdvisor,
+Grafana e Mailpit para receber os alertas por e-mail. O Compose da atividade
+anterior permanece em `compose.yaml`.
+
+```bash
+node scripts/preparar-observabilidade.mjs
+docker compose --env-file .env.observability -f compose.observability.yaml up --build -d --wait
+```
+
+Aplicação: `http://localhost:3000`; Grafana: `http://localhost:3001` (usuário
+`admin`, senha no arquivo local `.env.observability`); Prometheus:
+`http://localhost:9090`; e-mails de alerta: `http://localhost:8025`.
+
+[Guia completo de execução e entrega](docs/atividade-b2-observabilidade.md),
+[manifests Kubernetes](kustomization.yaml) e
+[registro das evidências](docs/evidencias/b2/README.md).
+O workflow **B2 - Containers, Kubernetes e observabilidade** executa os dois
+ambientes e disponibiliza os prints como artifacts do GitHub Actions.
+
+## Tecnologias da aplicação
 
 - **Backend**: Django 6 + Django REST Framework, autenticação via JWT
   (`djangorestframework_simplejwt`), Postgres (hospedado no

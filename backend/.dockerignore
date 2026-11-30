@@ -1,0 +1,13 @@
+.env
+.env.*
+!*.example
+ambiente
+venv
+.venv
+__pycache__
+*.pyc
+media
+staticfiles
+db.sqlite3
+.coverage
+openapi.yml

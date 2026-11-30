@@ -15,7 +15,9 @@ COPY . .
 # NEXT_PUBLIC_* é incorporada ao JavaScript no build, não no docker run.
 # Se usar a API real, informe um endereço alcançável pelo navegador.
 ARG NEXT_PUBLIC_API_URL
+ARG API_INTERNAL_URL
 ENV NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
+ENV API_INTERNAL_URL=${API_INTERNAL_URL}
 ENV NEXT_OUTPUT=standalone
 RUN npm run build
 

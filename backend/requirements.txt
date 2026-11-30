@@ -18,3 +18,5 @@ drf-spectacular==0.30.0
 django-storages[s3]>=1.14.6,<2
 gunicorn>=23,<24
 whitenoise>=6.9,<7
+prometheus-client==0.23.1
+redis>=6.4,<7

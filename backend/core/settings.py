@@ -58,6 +58,10 @@ if DEBUG and not ALLOWED_HOSTS:
 if os.environ.get('RENDER_EXTERNAL_HOSTNAME'):
     ALLOWED_HOSTS.append(os.environ['RENDER_EXTERNAL_HOSTNAME'])
 
+# Probes e descoberta Prometheus usam o IP do próprio pod, recebido da Downward API.
+if os.environ.get('POD_IP'):
+    ALLOWED_HOSTS.append(os.environ['POD_IP'])
+
 # URL do frontend, usada para montar links (ex.: redefinição de senha)
 # enviados por e-mail.
 FRONTEND_URL = os.environ.get('FRONTEND_URL', 'http://localhost:3000')
@@ -112,6 +116,8 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
 
+    'core.observability.MetricsMiddleware',
+
     'corsheaders.middleware.CorsMiddleware',
 
     'django.middleware.security.SecurityMiddleware',
@@ -133,6 +139,18 @@ MIDDLEWARE = [
 
 
 ROOT_URLCONF = 'core.urls'
+
+# O Compose/Kubernetes usa Redis compartilhado entre as threads e os pods.
+# Demais ambientes mantêm o cache local padrão do Django.
+if os.environ.get('REDIS_URL'):
+    CACHES = {'default': {
+        'BACKEND': 'django.core.cache.backends.redis.RedisCache',
+        'LOCATION': os.environ['REDIS_URL'],
+        'OPTIONS': {'socket_connect_timeout': 2, 'socket_timeout': 2},
+    }}
+
+# Healthchecks e scrape internos usam HTTP mesmo quando há TLS no ingresso.
+SECURE_REDIRECT_EXEMPT = [r'^metrics/$', r'^api/(health|live|ready)/$']
 
 
 # TEMPLATES

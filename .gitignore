@@ -25,3 +25,7 @@ frontend/AGENTS.md
 frontend/CLAUDE.md
 .vercel
 .compose-build/
+.tools/
+.venv/
+!.env.observability.example
+docs/evidencias/b2/geradas/

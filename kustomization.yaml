@@ -1,0 +1,36 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: lexnexo
+resources:
+  - deploy/k8s/namespace.yaml
+  - deploy/k8s/workloads.yaml
+  - deploy/k8s/rbac.yaml
+configMapGenerator:
+  - name: backend-config
+    literals:
+      - DEBUG=False
+      - LEXNEXO_ENV_FILE=/dev/null
+      - ALLOWED_HOSTS=localhost,127.0.0.1,backend
+      - DB_HOST=db
+      - DB_NAME=lexnexo
+      - DB_USER=lexnexo
+      - REDIS_URL=redis://redis:6379/0
+      - SECURE_SSL_REDIRECT=False
+      - FRONTEND_URL=http://localhost:3000
+      - CORS_ALLOWED_ORIGINS=http://localhost:3000
+  - name: prometheus-config
+    files:
+      - prometheus.yml=monitoring/prometheus/kubernetes.yml
+  - name: grafana-datasources
+    files:
+      - prometheus.yaml=monitoring/grafana/provisioning/datasources/prometheus.yaml
+  - name: grafana-providers
+    files:
+      - dashboards.yaml=monitoring/grafana/provisioning/dashboards/dashboards.yaml
+  - name: grafana-alerting
+    files:
+      - rules.yaml=monitoring/grafana/provisioning/alerting/rules.yaml
+      - notifications.yaml=monitoring/grafana/provisioning/alerting/notifications.yaml
+  - name: grafana-dashboards
+    files:
+      - lexnexo.json=monitoring/grafana/dashboards/lexnexo.json
