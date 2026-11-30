@@ -1,0 +1,106 @@
+{
+  "total": 4,
+  "unread": 4,
+  "count": 4,
+  "messages_count": 4,
+  "start": 0,
+  "tags": [],
+  "messages": [
+    {
+      "ID": "Hyz9ukgz3SCVqfzbXEjNPV",
+      "MessageID": "c1a15e76-ab13-4241-b9a4-7093247e5215@lexnexo.local",
+      "Read": false,
+      "From": {
+        "Name": "Grafana",
+        "Address": "grafana@lexnexo.local"
+      },
+      "To": [
+        {
+          "Name": "",
+          "Address": "alertas@lexnexo.local"
+        }
+      ],
+      "Cc": [],
+      "Bcc": [],
+      "ReplyTo": [],
+      "Subject": "[FIRING:1] API indisponível LexNexo (lexnexo warning)",
+      "Created": "2026-11-30T11:01:20.008Z",
+      "Tags": [],
+      "Size": 41843,
+      "Attachments": 0,
+      "Snippet": "1 firing alert instance 📁 LexNexo › API indisponível 🔥 1 firing instances Firing API indisponível View alert Summary API sem scrape há pelo menos um minuto. Values A=1 C=1 Labels alertname ..."
+    },
+    {
+      "ID": "8Cg5TBaQYwm4skwtWymGB7",
+      "MessageID": "45c51ae2-58c9-427a-a8e7-15ba1a2694db@lexnexo.local",
+      "Read": false,
+      "From": {
+        "Name": "Grafana",
+        "Address": "grafana@lexnexo.local"
+      },
+      "To": [
+        {
+          "Name": "",
+          "Address": "alertas@lexnexo.local"
+        }
+      ],
+      "Cc": [],
+      "Bcc": [],
+      "ReplyTo": [],
+      "Subject": "[RESOLVED] DatasourceNoData LexNexo (prometheus lexnexo A Erros HTTP acima de 5% warning)",
+      "Created": "2026-11-30T11:00:23.716Z",
+      "Tags": [],
+      "Size": 38042,
+      "Attachments": 0,
+      "Snippet": "1 resolved alert instance 📁 LexNexo › DatasourceNoData ✅ 1 resolved instances Resolved DatasourceNoData View alert Summary Mais de 5% das respostas HTTP são 5xx. Labels alertname DatasourceNoD..."
+    },
+    {
+      "ID": "TkTuRdkHhGVw4Uhz9c6BSd",
+      "MessageID": "bf2213b3-1abe-498d-9989-8939b95d8674@lexnexo.local",
+      "Read": false,
+      "From": {
+        "Name": "Grafana",
+        "Address": "grafana@lexnexo.local"
+      },
+      "To": [
+        {
+          "Name": "",
+          "Address": "alertas@lexnexo.local"
+        }
+      ],
+      "Cc": [],
+      "Bcc": [],
+      "ReplyTo": [],
+      "Subject": "[FIRING:1] DatasourceNoData LexNexo (prometheus lexnexo A Erros HTTP acima de 5% warning)",
+      "Created": "2026-11-30T10:58:23.714Z",
+      "Tags": [],
+      "Size": 38169,
+      "Attachments": 0,
+      "Snippet": "1 firing alert instance 📁 LexNexo › DatasourceNoData 🔥 1 firing instances Firing DatasourceNoData View alert Summary Mais de 5% das respostas HTTP são 5xx. Labels alertname DatasourceNoData d..."
+    },
+    {
+      "ID": "KMdtP4aKuWSSWywQS5R4Jt",
+      "MessageID": "9e27783b-b5e1-4c6f-b624-81467b905e5a@lexnexo.local",
+      "Read": false,
+      "From": {
+        "Name": "Grafana",
+        "Address": "grafana@lexnexo.local"
+      },
+      "To": [
+        {
+          "Name": "",
+          "Address": "example@email.com"
+        }
+      ],
+      "Cc": [],
+      "Bcc": [],
+      "ReplyTo": [],
+      "Subject": "[FIRING:1] DatasourceNoData LexNexo (prometheus lexnexo A Erros HTTP acima de 5% warning)",
+      "Created": "2026-11-30T10:58:12.509Z",
+      "Tags": [],
+      "Size": 38163,
+      "Attachments": 0,
+      "Snippet": "1 firing alert instance 📁 LexNexo › DatasourceNoData 🔥 1 firing instances Firing DatasourceNoData View alert Summary Mais de 5% das respostas HTTP são 5xx. Labels alertname DatasourceNoData d..."
+    }
+  ]
+}

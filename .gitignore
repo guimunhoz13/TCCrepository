@@ -29,3 +29,5 @@ frontend/CLAUDE.md
 .venv/
 !.env.observability.example
 docs/evidencias/b2/geradas/
+output/entrega-b2-observabilidade/
+output/entrega-b2-observabilidade.zip

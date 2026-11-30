@@ -1,0 +1,71 @@
+[
+  {
+    "discoveredLabels": {
+      "__address__": "backend:8000",
+      "__metrics_path__": "/metrics/",
+      "__scheme__": "http",
+      "__scrape_interval__": "15s",
+      "__scrape_timeout__": "10s",
+      "job": "backend"
+    },
+    "labels": {
+      "instance": "backend:8000",
+      "job": "backend"
+    },
+    "scrapePool": "backend",
+    "scrapeUrl": "http://backend:8000/metrics/",
+    "globalUrl": "http://backend:8000/metrics/",
+    "lastError": "",
+    "lastScrape": "2026-11-30T10:57:18.053140094Z",
+    "lastScrapeDuration": 0.002603325,
+    "health": "up",
+    "scrapeInterval": "15s",
+    "scrapeTimeout": "10s"
+  },
+  {
+    "discoveredLabels": {
+      "__address__": "cadvisor:8080",
+      "__metrics_path__": "/metrics",
+      "__scheme__": "http",
+      "__scrape_interval__": "15s",
+      "__scrape_timeout__": "10s",
+      "job": "cadvisor"
+    },
+    "labels": {
+      "instance": "cadvisor:8080",
+      "job": "cadvisor"
+    },
+    "scrapePool": "cadvisor",
+    "scrapeUrl": "http://cadvisor:8080/metrics",
+    "globalUrl": "http://cadvisor:8080/metrics",
+    "lastError": "",
+    "lastScrape": "2026-11-30T10:57:13.464686517Z",
+    "lastScrapeDuration": 0.025687477,
+    "health": "up",
+    "scrapeInterval": "15s",
+    "scrapeTimeout": "10s"
+  },
+  {
+    "discoveredLabels": {
+      "__address__": "prometheus:9090",
+      "__metrics_path__": "/metrics",
+      "__scheme__": "http",
+      "__scrape_interval__": "15s",
+      "__scrape_timeout__": "10s",
+      "job": "prometheus"
+    },
+    "labels": {
+      "instance": "prometheus:9090",
+      "job": "prometheus"
+    },
+    "scrapePool": "prometheus",
+    "scrapeUrl": "http://prometheus:9090/metrics",
+    "globalUrl": "http://prometheus:9090/metrics",
+    "lastError": "",
+    "lastScrape": "2026-11-30T10:57:22.963728395Z",
+    "lastScrapeDuration": 0.003706426,
+    "health": "up",
+    "scrapeInterval": "15s",
+    "scrapeTimeout": "10s"
+  }
+]

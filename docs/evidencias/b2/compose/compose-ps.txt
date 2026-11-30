@@ -1,0 +1,10 @@
+NAME                      IMAGE                              COMMAND                  SERVICE      CREATED              STATUS                          PORTS
+lexnexo-b2-backend-1      lexnexo-backend:b2                 "gunicorn core.wsgi:…"   backend      About a minute ago   Up About a minute (healthy)     8000/tcp
+lexnexo-b2-cadvisor-1     gcr.io/cadvisor/cadvisor:v0.51.0   "/usr/bin/cadvisor -…"   cadvisor     About a minute ago   Up About a minute (healthy)     8080/tcp
+lexnexo-b2-db-1           postgres:16.6-alpine               "docker-entrypoint.s…"   db           About a minute ago   Up About a minute (healthy)     5432/tcp
+lexnexo-b2-frontend-1     lexnexo-frontend:b2                "docker-entrypoint.s…"   frontend     About a minute ago   Up About a minute (healthy)     127.0.0.1:3000->3000/tcp
+lexnexo-b2-grafana-1      grafana/grafana:11.6.0             "/run.sh"                grafana      2 minutes ago        Up 2 minutes                    127.0.0.1:3001->3000/tcp
+lexnexo-b2-mailpit-1      axllent/mailpit:v1.22.3            "/mailpit"               mailpit      2 minutes ago        Up 2 minutes (healthy)          1025/tcp, 1110/tcp, 127.0.0.1:8025->8025/tcp
+lexnexo-b2-migrate-1      lexnexo-backend:b2                 "python manage.py mi…"   migrate      About a minute ago   Exited (0) About a minute ago   
+lexnexo-b2-prometheus-1   prom/prometheus:v3.2.1             "/bin/prometheus --c…"   prometheus   2 minutes ago        Up 2 minutes                    127.0.0.1:9090->9090/tcp
+lexnexo-b2-redis-1        redis:7.4.2-alpine                 "docker-entrypoint.s…"   redis        About a minute ago   Up About a minute (healthy)     6379/tcp

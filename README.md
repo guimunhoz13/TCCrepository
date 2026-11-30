@@ -101,7 +101,7 @@ Aplicação: `http://localhost:3000`; Grafana: `http://localhost:3001` (usuário
 
 [Guia completo de execução e entrega](docs/atividade-b2-observabilidade.md),
 [manifests Kubernetes](kustomization.yaml) e
-[registro das evidências](docs/evidencias/b2/README.md).
+[prints aprovados e registro das evidências](docs/evidencias/b2/README.md).
 O workflow **B2 - Containers, Kubernetes e observabilidade** executa os dois
 ambientes e disponibiliza os prints como artifacts do GitHub Actions.
 

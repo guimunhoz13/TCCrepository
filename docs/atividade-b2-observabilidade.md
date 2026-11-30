@@ -193,8 +193,8 @@ automaticamente; revise os prints e entregue-os no portal da disciplina.
 ## Executar e baixar pelo GitHub Actions
 
 Após publicar a branch, abra **Actions → B2 - Containers, Kubernetes e
-observabilidade**. O workflow roda em cada alteração relevante da branch e
-também aceita **Run workflow**. Cada ambiente sobe em um runner Linux efêmero;
+observabilidade**. O workflow roda a cada push com alterações relevantes na
+branch. Cada ambiente sobe em um runner Linux efêmero;
 não precisa cadastrar secrets do projeto. Ao final, baixe os artifacts
 `evidencias-b2-compose` e `evidencias-b2-k8s`.
 

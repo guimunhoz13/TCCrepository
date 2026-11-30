@@ -1,0 +1,76 @@
+Name:               backend
+Namespace:          lexnexo
+CreationTimestamp:  Mon, 30 Nov 2026 10:57:10 +0000
+Labels:             <none>
+Annotations:        deployment.kubernetes.io/revision: 1
+Selector:           app=backend
+Replicas:           1 desired | 1 updated | 1 total | 1 available | 0 unavailable
+StrategyType:       Recreate
+MinReadySeconds:    0
+Pod Template:
+  Labels:  app=backend
+           app.kubernetes.io/part-of=lexnexo
+  Init Containers:
+   aguardar-migracoes:
+    Image:      lexnexo-backend:b2
+    Port:       <none>
+    Host Port:  <none>
+    Command:
+      python
+      manage.py
+      aguardar_migracoes
+      --timeout
+      240
+    Limits:
+      cpu:     1
+      memory:  256Mi
+    Requests:
+      cpu:     50m
+      memory:  64Mi
+    Environment Variables from:
+      backend-config-f5chtb25hf  ConfigMap  Optional: false
+    Environment:
+      POD_IP:        (v1:status.podIP)
+      SECRET_KEY:   <set to the key 'SECRET_KEY' in secret 'lexnexo-secrets'>   Optional: false
+      DB_PASSWORD:  <set to the key 'DB_PASSWORD' in secret 'lexnexo-secrets'>  Optional: false
+    Mounts:         <none>
+  Containers:
+   backend:
+    Image:      lexnexo-backend:b2
+    Port:       8000/TCP (http)
+    Host Port:  0/TCP (http)
+    Limits:
+      cpu:     1
+      memory:  512Mi
+    Requests:
+      cpu:      100m
+      memory:   192Mi
+    Liveness:   http-get http://:8000/api/live/ delay=0s timeout=3s period=10s successThreshold=1 failureThreshold=6
+    Readiness:  http-get http://:8000/api/ready/ delay=0s timeout=3s period=10s successThreshold=1 failureThreshold=6
+    Startup:    http-get http://:8000/api/live/ delay=0s timeout=3s period=10s successThreshold=1 failureThreshold=30
+    Environment Variables from:
+      backend-config-f5chtb25hf  ConfigMap  Optional: false
+    Environment:
+      POD_IP:        (v1:status.podIP)
+      SECRET_KEY:   <set to the key 'SECRET_KEY' in secret 'lexnexo-secrets'>   Optional: false
+      DB_PASSWORD:  <set to the key 'DB_PASSWORD' in secret 'lexnexo-secrets'>  Optional: false
+    Mounts:
+      /app/media from data (rw)
+  Volumes:
+   data:
+    Type:          PersistentVolumeClaim (a reference to a PersistentVolumeClaim in the same namespace)
+    ClaimName:     media-data
+    ReadOnly:      false
+  Node-Selectors:  <none>
+  Tolerations:     <none>
+Conditions:
+  Type           Status  Reason
+  ----           ------  ------
+  Available      True    MinimumReplicasAvailable
+  Progressing    True    NewReplicaSetAvailable
+OldReplicaSets:  <none>
+NewReplicaSet:   backend-5c8b44cdf4 (1/1 replicas created)
+Events:
+  Type    Reason             Age    From                   Message
+  ----    ------             ----   ----                   -------
+  Normal  ScalingReplicaSet  2m18s  deployment-controller  Scaled up replica set backend-5c8b44cdf4 from 0 to 1

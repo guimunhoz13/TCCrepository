@@ -1,0 +1,3 @@
+NAME                       STATUS   ROLES           AGE     VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION   CONTAINER-RUNTIME
+lexnexo-b2-control-plane   Ready    control-plane   2m57s   v1.32.2   172.18.0.3    <none>        Debian GNU/Linux 12 (bookworm)   7.0.0-1018-aws   containerd://2.0.2
+lexnexo-b2-worker          Ready    <none>          2m48s   v1.32.2   172.18.0.2    <none>        Debian GNU/Linux 12 (bookworm)   7.0.0-1018-aws   containerd://2.0.2

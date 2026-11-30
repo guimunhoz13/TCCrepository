@@ -1,0 +1,40 @@
+NAME                                 READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS           IMAGES                                                          SELECTOR
+deployment.apps/backend              1/1     1            1           2m18s   backend              lexnexo-backend:b2                                              app=backend
+deployment.apps/frontend             1/1     1            1           2m18s   frontend             lexnexo-frontend:b2                                             app=frontend
+deployment.apps/grafana              1/1     1            1           2m18s   grafana              grafana/grafana:11.6.0                                          app=grafana
+deployment.apps/kube-state-metrics   1/1     1            1           2m17s   kube-state-metrics   registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.15.0   app=kube-state-metrics
+deployment.apps/mailpit              1/1     1            1           2m17s   mailpit              axllent/mailpit:v1.22.3                                         app=mailpit
+deployment.apps/prometheus           1/1     1            1           2m17s   prometheus           prom/prometheus:v3.2.1                                          app=prometheus
+deployment.apps/redis                1/1     1            1           2m17s   redis                redis:7.4.2-alpine                                              app=redis
+
+NAME                  READY   AGE     CONTAINERS   IMAGES
+statefulset.apps/db   1/1     2m17s   postgres     postgres:16.6-alpine
+
+NAME                                      READY   STATUS      RESTARTS   AGE     IP            NODE                NOMINATED NODE   READINESS GATES
+pod/backend-5c8b44cdf4-j7cv4              1/1     Running     0          2m18s   10.244.1.13   lexnexo-b2-worker   <none>           <none>
+pod/db-0                                  1/1     Running     0          2m17s   10.244.1.16   lexnexo-b2-worker   <none>           <none>
+pod/frontend-9bf597447-68qmp              1/1     Running     0          2m18s   10.244.1.2    lexnexo-b2-worker   <none>           <none>
+pod/grafana-5d589b78fb-msvl8              1/1     Running     0          2m17s   10.244.1.10   lexnexo-b2-worker   <none>           <none>
+pod/kube-state-metrics-5b949b48bd-8m42s   1/1     Running     0          2m17s   10.244.1.3    lexnexo-b2-worker   <none>           <none>
+pod/mailpit-6dc9f6cbb8-zwhcp              1/1     Running     0          2m17s   10.244.1.11   lexnexo-b2-worker   <none>           <none>
+pod/migrate-qgkc8                         0/1     Completed   3          2m17s   10.244.1.6    lexnexo-b2-worker   <none>           <none>
+pod/prometheus-8b667889d-ghm2n            1/1     Running     0          2m17s   10.244.1.12   lexnexo-b2-worker   <none>           <none>
+pod/redis-796cdb4967-xsrt9                1/1     Running     0          2m17s   10.244.1.15   lexnexo-b2-worker   <none>           <none>
+
+NAME                         TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)             AGE     SELECTOR
+service/backend              ClusterIP   10.96.186.8     <none>        8000/TCP            2m18s   app=backend
+service/db                   ClusterIP   None            <none>        5432/TCP            2m18s   app=db
+service/frontend             ClusterIP   10.96.110.122   <none>        3000/TCP            2m18s   app=frontend
+service/grafana              ClusterIP   10.96.200.127   <none>        3000/TCP            2m18s   app=grafana
+service/kube-state-metrics   ClusterIP   10.96.193.147   <none>        8080/TCP            2m18s   app=kube-state-metrics
+service/mailpit              ClusterIP   10.96.195.88    <none>        8025/TCP,1025/TCP   2m18s   app=mailpit
+service/prometheus           ClusterIP   10.96.60.76     <none>        9090/TCP            2m18s   app=prometheus
+service/redis                ClusterIP   10.96.243.152   <none>        6379/TCP            2m18s   app=redis
+
+NAME                                    STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE     VOLUMEMODE
+persistentvolumeclaim/data-db-0         Bound    pvc-f0d6f79e-146d-4e6a-96d6-a5352fb94b9b   2Gi        RWO            standard       <unset>                 2m17s   Filesystem
+persistentvolumeclaim/grafana-data      Bound    pvc-10a39cdf-9e3d-4b2c-ab8d-dacedb989cba   1Gi        RWO            standard       <unset>                 2m18s   Filesystem
+persistentvolumeclaim/mailpit-data      Bound    pvc-4b432f0c-ccef-4505-b54b-7bda47161e0f   1Gi        RWO            standard       <unset>                 2m18s   Filesystem
+persistentvolumeclaim/media-data        Bound    pvc-8442ead4-8a0c-4875-8a50-910f821a6d97   1Gi        RWO            standard       <unset>                 2m18s   Filesystem
+persistentvolumeclaim/prometheus-data   Bound    pvc-9da34ad3-4bd6-4beb-b682-b48fab64e228   2Gi        RWO            standard       <unset>                 2m18s   Filesystem
+persistentvolumeclaim/redis-data        Bound    pvc-51c38ae2-dbaa-42bb-b1e0-960691d39b67   1Gi        RWO            standard       <unset>                 2m18s   Filesystem
