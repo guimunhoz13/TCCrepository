@@ -54,6 +54,12 @@ for (let i = 0; i < 80; i++) {
   assert.equal(response.status, 200, 'Proxy Next.js -> Django deve responder.');
   await delay(300);
 }
+// Mantém leituras durante os scrapes: taxas/histogramas precisam de pelo menos
+// duas amostras com variação, além da simples existência de um contador.
+const trafficTimer = setInterval(() => {
+  fetch(`${app}/api/docs/`, { signal: AbortSignal.timeout(5000) }).catch(() => {});
+}, 500);
+trafficTimer.unref();
 const targets = await until('Targets saudáveis', async () => {
   const data = await json(`${prometheus}/api/v1/targets`);
   const targets = data.data.activeTargets;
@@ -63,6 +69,8 @@ const targets = await until('Targets saudáveis', async () => {
 });
 manifest.checks.push('Frontend, readiness e proxy HTTP', 'Todos os targets Prometheus saudáveis');
 for (const expr of ['sum(lexnexo_http_requests_total)',
+  'sum(rate(lexnexo_http_requests_total[2m]))',
+  'histogram_quantile(0.95, sum by (le) (rate(lexnexo_http_request_duration_seconds_bucket[2m])))',
   'sum(container_memory_working_set_bytes{job="cadvisor",image!=""})',
   'sum(rate(container_cpu_usage_seconds_total{job="cadvisor",image!=""}[2m]))',
   ...(mode === 'k8s' ? ['kube_deployment_status_replicas_available{namespace="lexnexo",deployment="backend"}'] : [])]) {
@@ -125,6 +133,7 @@ try {
     writeFileSync(`${out}/compose-ps.txt`, compose(['ps', '-a']));
   }
   if (process.argv.includes('--testar-alerta')) {
+    clearInterval(trafficTimer);
     // Falha controlada, somente na stack acadêmica; restaura a API mesmo se o teste falhar.
     let changed = false;
     try {
@@ -152,5 +161,6 @@ try {
   writeFileSync(`${out}/validacao.json`, JSON.stringify(manifest, null, 2));
   console.log(`Evidências reais e relatório gravados em ${out}`);
 } finally {
+  clearInterval(trafficTimer);
   await browser.close();
 }
