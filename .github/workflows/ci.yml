@@ -9,7 +9,7 @@ on:
 jobs:
   backend:
     name: Backend (Django)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     # O projeto usa Postgres (Supabase) em produção/dev. O CI não se
     # conecta ao Supabase real — sobe um Postgres efêmero equivalente,
@@ -98,7 +98,7 @@ jobs:
 
   frontend:
     name: Frontend (Next.js)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout
@@ -138,7 +138,7 @@ jobs:
 
   compose-smoke:
     name: Imagem Docker Compose (HTTP)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
 
     steps:
@@ -157,7 +157,7 @@ jobs:
 
   e2e:
     name: E2E (Playwright)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     # O sistema inteiro de pé — Postgres, API Django e front Next.js de
     # produção — e um navegador de verdade usando, sobre o escritório criado
