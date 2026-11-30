@@ -17,10 +17,10 @@ const env = Object.fromEntries(readFileSync(new URL('../.env.observability', imp
   }));
 assert.ok(env.GF_SECURITY_ADMIN_PASSWORD, 'Gere .env.observability primeiro.');
 const auth = { Authorization: `Basic ${Buffer.from(`admin:${env.GF_SECURITY_ADMIN_PASSWORD}`).toString('base64')}` };
-const grafana = 'http://127.0.0.1:3001';
-const prometheus = 'http://127.0.0.1:9090';
-const mailpit = 'http://127.0.0.1:8025';
-const app = 'http://127.0.0.1:3000';
+const grafana = 'http://localhost:3001';
+const prometheus = 'http://localhost:9090';
+const mailpit = 'http://localhost:8025';
+const app = 'http://localhost:3000';
 const run = (file, args) => execFileSync(file, args, { cwd: root, encoding: 'utf8', timeout: 30000 });
 const kubectl = args => run('kubectl', ['--context', 'kind-lexnexo-b2', ...args]);
 const compose = args => run('docker', ['compose', '--env-file', '.env.observability', '-f', 'compose.observability.yaml', ...args]);
