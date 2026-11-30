@@ -3,7 +3,7 @@ groups:
 - orgId: 1
   name: lexnexo-operacao
   folder: LexNexo
-  interval: 15s
+  interval: 30s
   rules:
   - uid: lexnexo-api-down
     title: API indisponível

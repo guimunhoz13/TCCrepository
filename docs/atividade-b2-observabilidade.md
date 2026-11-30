@@ -146,7 +146,7 @@ cliente Prometheus.
 | Latência p95 acima de 1 segundo | Percentil 95 maior que 1 s | 2 minutos |
 | Container acima de 512 MiB | Working set maior que 536.870.912 bytes | 2 minutos |
 
-As regras são avaliadas a cada 15 segundos. O Grafana envia notificações de
+As regras são avaliadas a cada 30 segundos. O Grafana envia notificações de
 disparo e resolução para `alertas@lexnexo.local`, via SMTP no Mailpit. A mensagem
 recebida na caixa local comprova o envio sem depender de um provedor externo.
 
