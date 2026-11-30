@@ -99,10 +99,15 @@ assert.ok(login.ok(), 'Login Grafana falhou.');
 const page = await context.newPage();
 async function screenshot(url, file, text) {
   try {
-    await page.goto(url, { waitUntil: 'domcontentloaded' });
+    const target = new URL(url);
+    if (target.pathname === '/alerting/list') target.searchParams.set('view', 'list');
+    await page.goto(target.toString(), { waitUntil: 'domcontentloaded' });
     if (url.includes('/alerting/list')) {
-      // O modo agrupado inicia recolhido. A lista expõe as quatro regras.
-      await page.getByText('List', { exact: true }).first().click();
+      // Mesmo em lista, o Grafana inicia a pasta recolhida.
+      await page.getByText('LexNexo', { exact: true }).last().waitFor();
+      if (!(await page.getByText('API indisponível', { exact: false }).first().isVisible())) {
+        await page.getByText('LexNexo', { exact: true }).last().click();
+      }
     }
     if (text) await page.getByText(text, { exact: false }).first().waitFor({ timeout: 45000 });
     await delay(8000);
