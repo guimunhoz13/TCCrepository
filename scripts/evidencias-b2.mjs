@@ -80,6 +80,9 @@ for (const expr of ['sum(lexnexo_http_requests_total)',
   });
 }
 manifest.checks.push('Métricas reais de aplicação, CPU e memória');
+// A consulta instantânea pode estar válida antes do último ponto alinhado da
+// consulta de intervalo do Grafana. Aguarda mais dois scrapes com tráfego ativo.
+await delay(30000);
 const dashboard = await json(`${grafana}/api/dashboards/uid/lexnexo-b2`, auth);
 assert.equal(dashboard.dashboard.panels.length, 10);
 const rules = await json(`${grafana}/api/v1/provisioning/alert-rules`, auth);
