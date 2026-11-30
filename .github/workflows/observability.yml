@@ -21,7 +21,8 @@ permissions:
 jobs:
   stack:
     name: Stack real e prints (${{ matrix.mode }})
-    runs-on: ubuntu-latest
+    # Playwright 1.56 suporta Ubuntu 24.04; latest já pode apontar para 26.04.
+    runs-on: ubuntu-24.04
     timeout-minutes: 35
     strategy:
       fail-fast: false
