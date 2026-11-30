@@ -10,7 +10,10 @@ assert.ok(password);
 const require = createRequire(new URL('../frontend/package.json', import.meta.url));
 const { chromium } = require('@playwright/test');
 const browser = await chromium.launch({ headless: true });
-const context = await browser.newContext({ viewport: { width: 1600, height: 1500 } });
+const context = await browser.newContext({
+  viewport: { width: 1600, height: 1500 },
+  locale: 'pt-BR', timezoneId: 'America/Sao_Paulo',
+});
 const base = 'http://localhost:3001';
 const diagnostics = [];
 try {

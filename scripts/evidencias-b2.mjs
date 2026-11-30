@@ -82,7 +82,10 @@ manifest.checks.push('Dashboard e quatro regras provisionados');
 const require = createRequire(new URL('../frontend/package.json', import.meta.url));
 const { chromium } = require('@playwright/test');
 const browser = await chromium.launch({ headless: true });
-const context = await browser.newContext({ viewport: { width: 1600, height: 1500 }, deviceScaleFactor: 1 });
+const context = await browser.newContext({
+  viewport: { width: 1600, height: 1500 }, deviceScaleFactor: 1,
+  locale: 'pt-BR', timezoneId: 'America/Sao_Paulo',
+});
 const login = await context.request.post(`${grafana}/login`, { data: { user: 'admin', password: env.GF_SECURITY_ADMIN_PASSWORD } });
 assert.ok(login.ok(), 'Login Grafana falhou.');
 const page = await context.newPage();
