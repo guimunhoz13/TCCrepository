@@ -121,12 +121,14 @@ try {
     // Falha controlada, somente na stack acadêmica; restaura a API mesmo se o teste falhar.
     let changed = false;
     try {
+      const previousMessages = await json(`${mailpit}/api/v1/messages`);
+      const previousIds = new Set((previousMessages.messages || []).map(message => message.ID));
       if (mode === 'k8s') kubectl(['-n', 'lexnexo', 'scale', 'deployment/backend', '--replicas=0']);
       else compose(['stop', 'backend']);
       changed = true;
       const messages = await until('Alerta entregue ao Mailpit', async () => {
         const data = await json(`${mailpit}/api/v1/messages`);
-        return data.messages?.some(m => m.Subject?.includes('FIRING') && m.Subject.includes('API indisponível')) ? data : false;
+        return data.messages?.some(m => !previousIds.has(m.ID) && m.Subject?.includes('FIRING') && m.Subject.includes('API indisponível')) ? data : false;
       }, 240000);
       writeFileSync(`${out}/mailpit-alerta.json`, JSON.stringify(messages, null, 2));
       await screenshot(`${grafana}/alerting/list`, '06-alerta-disparado.png', 'API indisponível');

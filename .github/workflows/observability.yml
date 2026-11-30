@@ -54,7 +54,10 @@ jobs:
           kubectl kustomize . > /tmp/lexnexo-rendered.yaml
       - name: Subir Compose
         if: matrix.mode == 'compose'
-        run: docker compose --env-file .env.observability -f compose.observability.yaml up --build -d --wait --wait-timeout 240
+        run: |
+          docker compose --env-file .env.observability -f compose.observability.yaml up -d grafana
+          node scripts/validar-grafana.mjs
+          docker compose --env-file .env.observability -f compose.observability.yaml up --build -d --wait --wait-timeout 240
       - name: Subir Kubernetes e abrir serviços
         if: matrix.mode == 'k8s'
         run: |
