@@ -82,19 +82,25 @@ manifest.checks.push('Dashboard e quatro regras provisionados');
 const require = createRequire(new URL('../frontend/package.json', import.meta.url));
 const { chromium } = require('@playwright/test');
 const browser = await chromium.launch({ headless: true });
-const context = await browser.newContext({ viewport: { width: 1600, height: 1000 }, deviceScaleFactor: 1 });
+const context = await browser.newContext({ viewport: { width: 1600, height: 1500 }, deviceScaleFactor: 1 });
 const login = await context.request.post(`${grafana}/login`, { data: { user: 'admin', password: env.GF_SECURITY_ADMIN_PASSWORD } });
 assert.ok(login.ok(), 'Login Grafana falhou.');
 const page = await context.newPage();
 async function screenshot(url, file, text) {
-  await page.goto(url, { waitUntil: 'domcontentloaded' });
-  if (text) await page.getByText(text, { exact: false }).first().waitFor({ timeout: 45000 });
-  await delay(8000);
-  await page.screenshot({ path: `${out}/${file}`, fullPage: true });
+  try {
+    await page.goto(url, { waitUntil: 'domcontentloaded' });
+    if (text) await page.getByText(text, { exact: false }).first().waitFor({ timeout: 45000 });
+    await delay(8000);
+    await page.screenshot({ path: `${out}/${file}`, fullPage: true });
+  } catch (error) {
+    await page.screenshot({ path: `${out}/erro-${file}`, fullPage: true });
+    writeFileSync(`${out}/erro-navegacao.txt`, `${page.url()}\n${await page.locator('body').innerText()}`);
+    throw error;
+  }
 }
 function escape(text) { return text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;'); }
 try {
-  await screenshot(`${grafana}/d/lexnexo-b2?from=now-5m&to=now&refresh=10s&kiosk`, '01-grafana-dashboard.png', 'CPU dos containers');
+  await screenshot(`${grafana}${dashboard.meta.url}?from=now-5m&to=now&refresh=10s&kiosk`, '01-grafana-dashboard.png', 'CPU dos containers');
   await screenshot(`${grafana}/alerting/list`, '02-grafana-regras.png', 'API indisponível');
   if (mode === 'k8s') {
     const commands = [
