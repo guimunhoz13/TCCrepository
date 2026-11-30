@@ -92,6 +92,10 @@ const page = await context.newPage();
 async function screenshot(url, file, text) {
   try {
     await page.goto(url, { waitUntil: 'domcontentloaded' });
+    if (url.includes('/alerting/list')) {
+      // O modo agrupado inicia recolhido. A lista expõe as quatro regras.
+      await page.getByText('List', { exact: true }).first().click();
+    }
     if (text) await page.getByText(text, { exact: false }).first().waitFor({ timeout: 45000 });
     await delay(8000);
     await page.screenshot({ path: `${out}/${file}`, fullPage: true });
